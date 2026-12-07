@@ -2,7 +2,7 @@
 
 Is a test score too good to be true? LeakLens checks a train/test split for three problems: exact duplicate rows across the split, a single feature that nearly gives the label away, and test data that does not look like the training data. Use simulated datasets with one problem built in, or paste your own CSV.
 
-Live demo: https://leaklens.onrender.com (free hosting, the first load after idle can take up to a minute)
+Live demo: https://leaklens-uizt.onrender.com (free hosting, the first load after idle can take up to a minute)
 
 ![Findings on a phone](docs/mobile-find.png)
 
