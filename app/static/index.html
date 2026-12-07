@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeakLens: is your test score too good to be true?</title>
+<meta name="description" content="Check a train/test split for duplicate rows, target leakage and distribution shift, on simulated datasets or your own pasted CSV.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="tag">LEAKLENS</p>
+  <h1>Is your test score too good to be true?</h1>
+  <p class="sub">Three checks on a train/test split: copied rows, a feature that gives the label away, and test data that does not look like training data.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel">
+    <p class="lbl">Pick a dataset with one problem built in</p><div class="chips" id="presets"></div><p class="muted" id="pdesc"></p>
+    <div class="row"><span class="seed">sample <b id="sd">1</b></span><button class="btn" id="ns">New sample</button></div>
+  </section>
+  <section class="panel"><h2>What the checks found</h2><div id="finds" aria-live="polite"></div></section>
+  <section class="panel"><h2>How well each feature predicts the label alone</h2>
+    <p class="muted">AUC of one feature by itself. 0.5 is no signal. Near 1.0 for a single column is a warning sign.</p><div id="aucs"></div></section>
+  <section class="panel"><h2>Does the score change when the problem is removed?</h2><p class="muted" id="anote"></p><div id="acc" class="tblw"></div></section>
+  <section class="panel"><h2>Benchmark (generated data)</h2><div id="bench"><p class="muted">Loading...</p></div></section>
+  <section class="panel"><h2>Check your own split</h2>
+    <p class="muted">Paste a CSV with a header. Needs numeric feature columns and a <b>label</b> column of 0 or 1. Add a <b>split</b> column with train or test to use your own split. Otherwise a random 70/30 split is used. Nothing is stored.</p>
+    <textarea id="up" spellcheck="false" placeholder="age,usage,label,split&#10;34,12.5,1,train&#10;..."></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="go">Check this split</button><button class="btn" id="ex">Fill example</button></div>
+    <div id="uo" style="margin-top:10px"></div>
+  </section>
+  <section class="panel notes"><h2>Read this before trusting a flag</h2><ul>
+    <li>The datasets are simulated with six numeric features. Real data has categories, text and missing values that these checks do not read.</li>
+    <li>Exact duplicates only. Near-duplicates (same person, slightly different row) are not caught.</li>
+    <li>A feature with a high single-column AUC may be a real, strong predictor. The check says to look at it, not that it is a leak.</li>
+    <li>A shift flag means train and test differ on that column. It does not prove the model will do worse. In the time-drift setting here the accuracy barely moved.</li>
+    <li>Thresholds are fixed rules of thumb: duplicates above 2% of test rows, AUC at or above 0.95, KS at or above 0.20 with p below 0.001.</li>
+    <li>A linear model cannot memorise copied rows, so its score does not rise. A 1-nearest-neighbour model can, which is why both are shown.</li>
+  </ul></section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar &middot; <a href="https://github.com/sandeep-136/leaklens" target="_blank" rel="noopener">source</a> &middot; free hosting, the first load after idle can take up to a minute</p></footer>
+<script src="/static/app.js"></script>
+</body></html>
